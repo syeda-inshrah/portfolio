@@ -1,8 +1,8 @@
 # INSHRAH — portfolio
 
-Single-page portfolio for Syeda Inshrah Khatoon: an ivory / burgundy architectural design with real-time 3D (Three.js via React Three Fiber) and scroll-driven scenes (GSAP ScrollTrigger). The full brief is `../INSHRAH_PORTFOLIO_MASTER.md`.
+Multipage portfolio for Syeda Inshrah Khatoon: an ivory / burgundy architectural design with real-time 3D (Three.js via React Three Fiber) and scroll-driven scenes (GSAP ScrollTrigger). The full brief is `INSHRAH_PORTFOLIO_MASTER.md`.
 
-Local only: nothing here is deployed, pushed or connected to any service.
+The original homepage retains three featured projects. The shared header links to `/about`, `/work`, `/expertise`, `/experience` and `/contact`. The Work route presents all five projects. The six public pages allow indexing and use the production origin in `lib/site.ts` for canonical URLs, Open Graph, robots.txt and sitemap.xml.
 
 ## Run it
 
@@ -47,25 +47,11 @@ If Playwright's bundled browser is not installed, point it at a local Chromium w
 | `components/motion/MotionProvider.tsx` | Reduced-motion + persisted Motion toggle. |
 | `tests/portfolio.spec.ts` | Playwright end-to-end tests. |
 
-## Replacing placeholder assets
+## Public assets
 
-**Portrait.** Save an approved transparent cutout as `public/images/portrait.webp` (3:4, around 900×1200), then in `lib/content.ts`:
+The homepage uses the original transparent `public/images/portrait.png`. Project screenshots are in `public/images/projects/`. Keep display dimensions, alt text and public destinations in `lib/content.ts`. Velora and Aurel CRM use screenshots from the original demo projects.
 
-```ts
-export const portrait = { src: "/images/portrait.webp", width: 900, height: 1200 };
-```
-
-The labelled placeholder disappears automatically.
-
-**Project screenshots.** Put 16:10 WebP files in `public/images/projects/` (1280×800 works well) and set each project's `image` in `lib/content.ts` (`src`, `width`, `height`, and a descriptive `alt`). Aurel Estates has `image: null` and shows a "Screenshot pending" panel until you add one.
-
-**Resume.** Add the approved public PDF (no phone number or private details) as `public/resume/Syeda_Inshrah_Resume.pdf` and set:
-
-```ts
-resume: "/resume/Syeda_Inshrah_Resume.pdf",
-```
-
-The hero button then becomes "View Resume" and the contact row links to the PDF.
+The Contact route offers `public/resume/Syeda_Inshrah_CV.pdf`, a one-page snapshot of public portfolio content. Update the PDF separately when qualifications change. The homepage keeps its View Experience link. The optional `links.resume` setting controls the homepage CTA separately.
 
 ## Updating links
 
@@ -79,10 +65,10 @@ All public links are in `links` and `projects` inside `lib/content.ts`:
 
 - Visitors with `prefers-reduced-motion` get static scenes, no pinning and no parallax. The header **Motion** toggle overrides this and is remembered in `localStorage`.
 - Every 3D scene has an SVG fallback (no WebGL, lost context or an error) and is `aria-hidden`. All interactions are real HTML buttons.
-- The intro hides content for at most 2.5s before paint; if scripts fail, a failsafe reveals everything.
+- The homepage uses the original GSAP entrance on tablets and desktops. Phones skip the entrance, and a 2.5-second failsafe keeps the hero visible if hydration fails.
 
 ## Before going public
 
 - Confirm the public email, portrait and resume.
-- Set `metadataBase` / a canonical URL and remove `robots: { index: false }` in `app/layout.tsx` only once a real domain exists.
+- Check the published canonical URLs, `/robots.txt` and `/sitemap.xml` after deployment.
 - Re-check the live project links.

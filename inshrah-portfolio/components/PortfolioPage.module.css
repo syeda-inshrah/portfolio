@@ -1,0 +1,120 @@
+.page {
+  padding-top: var(--header-h);
+  min-height: calc(100svh - 78px);
+  background: var(--canvas);
+}
+.page::before {
+  content: "";
+  position: fixed;
+  inset: var(--header-h) 0 0;
+  z-index: 40;
+  pointer-events: none;
+  background: var(--burgundy);
+  clip-path: ellipse(105% 0 at 50% 0);
+  animation: sweep .58s var(--ease) backwards;
+}
+@keyframes sweep {
+  from { clip-path: ellipse(105% 123% at 50% 0); }
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(24px); }
+}
+@keyframes line {
+  from { transform: translateY(110%); }
+}
+@keyframes draw {
+  from { transform: scaleY(0); }
+}
+.about article, .experience > section, .expertise > section {
+  max-width: 1400px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.1fr);
+  gap: clamp(44px, 6vw, 104px);
+  padding: clamp(52px, 8vw, 120px) var(--pad);
+}
+.about h1, .experience h1, .expertise h1 {
+  font: 700 clamp(48px, 7vw, 106px)/.94 var(--font-display);
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+}
+.about h1 { margin: 24px 0; }
+.about em { color: var(--burgundy); font-style: normal; }
+.about header p:first-child {
+  color: var(--burgundy);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: .14em;
+  font-size: 13px;
+}
+.about article > div > p {
+  font-size: clamp(19px, 1.65vw, 26px);
+  line-height: 1.5;
+  letter-spacing: -.02em;
+}
+.about h2 { margin: 42px 0 18px; font: 700 26px var(--font-display); }
+.about dl { margin: 0; }
+.about dl div { border-top: 1px solid var(--rule); padding: 15px 0; }
+.about dt { color: var(--burgundy); font-weight: 700; }
+.about dd { margin: 5px 0 0; color: var(--muted); }
+.about header, .about article > div > p, .about dl div,
+.experience h1, .experience li[data-timeline-item], .expertise h1 span,
+.expertise :global(.expertise__about), .contact :global(.contact__side), .contact :global(.contact__links) {
+  animation: enter .75s var(--ease) .14s backwards;
+}
+.about article > div > p, .experience li[data-timeline-item], .expertise h1 span:last-child {
+  animation-delay: .24s;
+}
+.about dl div, .experience li[data-timeline-item]:nth-child(2), .expertise :global(.expertise__about) { animation-delay: .34s; }
+.about dl div:nth-child(2), .experience li[data-timeline-item]:nth-child(3), .contact :global(.contact__links) { animation-delay: .44s; }
+.about dl div:nth-child(3) { animation-delay: .54s; }
+.about dl div:nth-child(4) { animation-delay: .64s; }
+
+.expertise, .experience {
+  background: linear-gradient(var(--canvas) var(--header-h), var(--dark) var(--header-h));
+  color: var(--dark-text);
+}
+.page.expertise :focus-visible, .page.experience :focus-visible { outline-color: var(--dark-text); }
+.expertise > section { padding-block: clamp(48px, 5vw, 86px); }
+.expertise h1 { font-size: clamp(42px, 5.55vw, 86px); }
+.expertise :global(.expertise__sculpture) { max-width: 600px; width: 100%; margin: auto; }
+.experience h1 { font-size: clamp(36px, 4.55vw, 68px); }
+.experience h1::after {
+  content: "";
+  display: block;
+  width: 1.25em;
+  height: 4px;
+  background: var(--rose);
+  margin-top: .42em;
+}
+.experience [data-timeline-progress] { animation: draw 1.4s var(--ease) .3s backwards; }
+.experience [data-timeline-item] h3 { font-size: clamp(22px, 2vw, 30px); }
+.contact :global(.line) { animation: line .9s var(--ease) .1s backwards; }
+.contact :global(.line--accent) { animation-delay: .22s; }
+.contact > section { padding-top: clamp(64px, 13vh, 170px); }
+
+.work { background: var(--canvas-light); padding-top: 0; }
+.work > section { padding-top: 0; }
+.work :global(.work__pin) { padding-top: calc(var(--header-h) + 30px); }
+.work [inert] { visibility: hidden; opacity: 0; }
+.work :global(.screen) img { transition: scale .6s var(--ease); }
+@media (hover:hover) {
+  .work [data-active] button:hover img { scale: 1.025; }
+}
+@media (max-width: 1023px) {
+  .about article, .experience > section, .expertise > section {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 740px;
+  }
+  .about h1 { font-size: clamp(48px, 12vw, 86px); }
+  .experience h1 { font-size: clamp(30px, 8.7vw, 62px); }
+  .expertise h1 { font-size: clamp(40px, 10vw, 72px); }
+  .work :global(.gallery-controls) { flex-basis: 100%; justify-content: center; }
+  .work :global(.work__actions) { display: flex; flex-wrap: wrap; gap: 12px; }
+}
+:global(html[data-motion="reduced"]) .page::before,
+:global(html[data-motion="reduced"]) .page * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  :global(html:not([data-motion="full"])) .page::before,
+  :global(html:not([data-motion="full"])) .page * { animation: none !important; }
+}

@@ -85,19 +85,19 @@ test.describe("page basics", () => {
 });
 
 test.describe("navigation", () => {
-  test("anchor links reach their sections and back/forward works", async ({ page }) => {
+  test("navigation reaches standalone pages and back/forward works", async ({ page }) => {
     await page.goto("/");
     if (!isDesktop(page)) await page.getByRole("button", { name: "Menu" }).click();
     await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Experience" }).click();
-    await expect(page).toHaveURL(/#experience$/);
-    await expect(page.locator("#experience")).toBeInViewport();
+    await expect(page).toHaveURL(/\/experience$/);
+    await expect(page.locator("#experience:visible")).toBeInViewport();
     if (!isDesktop(page)) await page.getByRole("button", { name: "Menu" }).click();
     await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Contact" }).click();
-    await expect(page).toHaveURL(/#contact$/);
+    await expect(page).toHaveURL(/\/contact$/);
     await page.goBack();
-    await expect(page).toHaveURL(/#experience$/);
+    await expect(page).toHaveURL(/\/experience$/);
     await page.goForward();
-    await expect(page).toHaveURL(/#contact$/);
+    await expect(page).toHaveURL(/\/contact$/);
   });
 
   test("skip link moves focus to main content", async ({ page }) => {
@@ -112,11 +112,11 @@ test.describe("navigation", () => {
   test("Explore Work and View Experience CTAs work", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("link", { name: "Explore Work" }).click();
-    await expect(page).toHaveURL(/#work$/);
+    await expect(page).toHaveURL(/\/work$/);
     await page.goto("/");
-    // Resume PDF is pending: the secondary CTA honestly leads to experience.
+    // The approved home CTA continues to lead to experience.
     await page.getByRole("link", { name: "View Experience" }).click();
-    await expect(page).toHaveURL(/#experience$/);
+    await expect(page).toHaveURL(/\/experience$/);
   });
 });
 
@@ -265,7 +265,7 @@ test.describe("contact", () => {
       "https://www.axonviaai.com/",
     );
     // Resume PDF pending: the link leads to the experience section, never to a missing file.
-    await expect(page.getByRole("link", { name: "Resume: see experience" })).toHaveAttribute("href", "#experience");
+    await expect(page.getByRole("link", { name: "Resume: see experience" })).toHaveAttribute("href", "/experience");
   });
 
   test("copy email reports success", async ({ page, context }) => {

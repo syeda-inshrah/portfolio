@@ -43,6 +43,7 @@ export const portrait: { src: string; width: number; height: number } | null = {
 };
 
 export const nav = [
+  { id: "about", label: "About" },
   { id: "work", label: "Work" },
   { id: "expertise", label: "Expertise" },
   { id: "experience", label: "Experience" },
@@ -250,9 +251,9 @@ export const experience: Role[] = [
 
 export const education: { title: string; detail: string }[] = [
   {
-    title: "GIAIC",
+    title: "Governor Initiative for Artificial Intelligence and Computing (GIAIC)",
     detail:
-      "Agentic AI Development (in progress, 2023–present); Full-Stack Web Development (completed).",
+      "Agentic AI Development — Completed. Certificate received. Full-Stack Web Development — Completed.",
   },
   {
     title: "Anthropic Academy",
@@ -263,4 +264,37 @@ export const education: { title: string; detail: string }[] = [
     detail: "Higher Secondary Certificate, 2022–2024.",
   },
   { title: "Shahadat-ul-Aaliyah", detail: "Islamic Studies, 2023." },
+];
+
+// The homepage retains the original three featured projects.
+export const allProjects: Project[] = [
+  projects[0],
+  { ...projects[1], stack: ["Next.js", "React", "TypeScript"] },
+  {
+    id: "velora-commerce",
+    title: "Velora Commerce",
+    type: "E-commerce storefront",
+    status: "Local demo",
+    summary: "A home and lifestyle store with a shopping assistant and a shared inventory for the storefront and admin dashboard.",
+    features: ["Product catalogue and shopping assistant", "Cart and simulated checkout", "Order management and stock tracking"],
+    stack: ["Next.js", "TypeScript", "PGlite"],
+    host: "Velora Commerce",
+    image: { src: "/images/projects/velora.webp", width: 1440, height: 900, alt: "Velora storefront featuring a desk lamp, ceramics and the headline Things for the whole day." },
+    url: null, repo: null, urlLabel: "Local demo",
+    note: "Velora is a fictional store. Checkout takes no payment and orders are not shipped.",
+  },
+  {
+    id: "aurel-crm",
+    title: "Aurel CRM",
+    type: "Real estate sales pipeline",
+    status: "Local demo",
+    summary: "Aurel Pipeline gives a real estate team one record for each inquiry, from initial qualification through follow-up and viewing appointments.",
+    features: ["Inquiry capture and qualification", "Lead history and pipeline board", "Follow-up and viewing schedules"],
+    stack: ["Next.js", "TypeScript", "Drizzle ORM"],
+    host: "Aurel Pipeline",
+    image: { src: "/images/projects/crm.webp", width: 1440, height: 2351, alt: "Aurel Pipeline homepage showing the inquiry process and example Texas properties." },
+    url: null, repo: null, urlLabel: "Local demo",
+    note: "This CRM demonstration uses fictional properties, contacts and messages.",
+  },
+  projects[2],
 ];

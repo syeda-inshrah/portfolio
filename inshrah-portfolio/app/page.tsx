@@ -1,7 +1,6 @@
 import { Contact } from "@/components/Contact";
 import { Experience } from "@/components/Experience";
 import { Expertise } from "@/components/Expertise";
-import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { AnchorScroll } from "@/components/motion/AnchorScroll";
 import { ScrollScenes } from "@/components/motion/ScrollScenes";
@@ -11,7 +10,6 @@ import { profile } from "@/lib/content";
 export default function Home() {
   return (
     <>
-      <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
         <div className="scene-work" data-arch>

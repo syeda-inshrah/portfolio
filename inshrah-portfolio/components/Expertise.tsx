@@ -12,7 +12,8 @@ const NeuralNetworkCanvas = dynamic(
   { ssr: false, loading: () => <NetworkFallback /> },
 );
 
-export function Expertise() {
+export function Expertise({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   const { reduced } = useMotion();
   const [selected, setSelected] = useState(0);
   const [compact, setCompact] = useState(false);
@@ -41,9 +42,9 @@ export function Expertise() {
   return (
     <section id="expertise" className="expertise" aria-labelledby="expertise-title">
       <div className="expertise__intro" data-reveal>
-        <h2 id="expertise-title" className="dark-title">
+        <Heading id="expertise-title" className="dark-title">
           <span>AI systems.</span> <span>Full-stack products.</span>
-        </h2>
+        </Heading>
         <p className="expertise__about">{profile.about}</p>
       </div>
 

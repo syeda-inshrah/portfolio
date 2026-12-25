@@ -1,11 +1,12 @@
 import { education, experience } from "@/lib/content";
 
-export function Experience() {
+export function Experience({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   return (
     <section id="experience" className="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title" className="dark-subtitle" data-reveal>
+      <Heading id="experience-title" className="dark-subtitle" data-reveal>
         Professional journey
-      </h2>
+      </Heading>
       <div className="timeline" data-timeline>
         <span className="timeline__line" aria-hidden="true">
           <span className="timeline__progress" data-timeline-progress />
@@ -20,7 +21,7 @@ export function Experience() {
               {r.org}
               {r.place ? `, ${r.place}` : ""}
             </p>
-            <details className="disclosure">
+            <details className="disclosure" open={standalone}>
               <summary>What I did</summary>
               <ul>
                 {r.details.map((d) => (
@@ -33,7 +34,7 @@ export function Experience() {
         </ol>
       </div>
 
-      <details className="disclosure disclosure--block" data-reveal>
+      {!standalone && <details className="disclosure disclosure--block" data-reveal>
         <summary>Education and training</summary>
         <dl className="education">
           {education.map((e) => (
@@ -43,7 +44,7 @@ export function Experience() {
             </div>
           ))}
         </dl>
-      </details>
+      </details>}
     </section>
   );
 }

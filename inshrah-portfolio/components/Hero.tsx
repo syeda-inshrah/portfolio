@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { links, portrait, profile } from "@/lib/content";
 import { HeroNeural, HeroSlabs } from "./motion/HeroCanvases";
@@ -93,16 +94,16 @@ export function Hero() {
             <HeroNeural className="canvas-fill" />
           </div>
           <div className="hero__ctas" data-intro="text">
-            <a className="btn btn--solid" href="#work">
+            <Link className="btn btn--solid" href="/work">
               Explore Work
-            </a>
-            <a
+            </Link>
+            <Link
               className="btn btn--line"
-              href={links.resume ?? "#experience"}
+              href={links.resume ?? "/experience"}
               {...(links.resume ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
               {links.resume ? "View Resume" : "View Experience"}
-            </a>
+            </Link>
           </div>
         </div>
       </div>

@@ -117,7 +117,7 @@ Do not claim unlisted machine learning or deep learning qualifications simply be
 
 ### Education and training
 
-- GIAIC — Agentic AI Development (in progress, 2023–present); Full-Stack Web Development (completed).
+- Governor Initiative for Artificial Intelligence and Computing (GIAIC) — Agentic AI Development — Completed. Certificate received. Full-Stack Web Development — Completed.
 - Bahria College Karachi — Higher Secondary Certificate, 2022–2024.
 - Shahadat-ul-Aaliyah in Islamic Studies, 2023.
 - Anthropic Academy — Claude API development, Claude Code and AI fluency training.

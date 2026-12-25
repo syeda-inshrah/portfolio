@@ -1,35 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { nav, profile } from "@/lib/content";
 import { useMotion } from "./motion/MotionProvider";
 
 export function Header() {
   const { reduced, toggle, ready } = useMotion();
-  const [active, setActive] = useState<string | null>(null);
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const ids = nav.map((n) => n.id);
-    const els = ids
-      .map((id) => document.getElementById(id))
-      .filter((e): e is HTMLElement => !!e);
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    els.forEach((el) => io.observe(el));
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      io.disconnect();
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
@@ -49,10 +37,10 @@ export function Header() {
   return (
     <header className="site-header" data-scrolled={scrolled || undefined} data-intro="nav">
       <div className="site-header__inner">
-        <a href="#home" className="wordmark" aria-label={`${profile.fullName}, back to top`}>
+        <Link href="/" onClick={() => setOpen(false)} className="wordmark" aria-label={`${profile.fullName}, home`}>
           {profile.brand}
           <span aria-hidden="true" className="wordmark__dot" />
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="primary-nav">
           <button
@@ -68,13 +56,13 @@ export function Header() {
           <ul id="primary-links" data-open={open || undefined}>
             {nav.map((n) => (
               <li key={n.id}>
-                <a
-                  href={`#${n.id}`}
-                  aria-current={active === n.id ? "location" : undefined}
+                <Link
+                  href={`/${n.id}`}
+                  aria-current={pathname === `/${n.id}` ? "page" : undefined}
                   onClick={() => setOpen(false)}
                 >
                   {n.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

@@ -3,19 +3,21 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ScrollTrigger } from "gsap/ScrollTrigger";
-import { projects } from "@/lib/content";
+import { projects as featured, allProjects } from "@/lib/content";
 import { getGsap, isFinePointer, queueScrollRefresh } from "@/lib/motion";
 import { useMotion } from "./motion/MotionProvider";
 import { ProjectDetail, ScreenPlaceholder } from "./ProjectDetail";
 
-const N = projects.length;
-/** Position of item i relative to the active one, wrapped to -1 | 0 | 1. */
-const relPos = (i: number, active: number) => {
+/** Position of item i relative to the active one, wrapped around the gallery. */
+const relPos = (i: number, active: number, N: number) => {
   const d = (((i - active) % N) + N) % N;
-  return d === 0 ? 0 : d === 1 ? 1 : -1;
+  return d > N / 2 ? d - N : d;
 };
 
-export function WorkGallery() {
+export function WorkGallery({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
+  const projects = standalone ? allProjects : featured;
+  const N = projects.length;
   const { reduced, ready } = useMotion();
   const [active, setActive] = useState(0);
   const [wide, setWide] = useState(true);
@@ -77,7 +79,7 @@ export function WorkGallery() {
       ctx.revert();
       queueScrollRefresh();
     };
-  }, [pinned]);
+  }, [pinned, N]);
 
   // Entrance: screens rise in with a slight scale, once.
   useEffect(() => {
@@ -151,7 +153,7 @@ export function WorkGallery() {
         }
       }
     },
-    [pinned, wide, reduced],
+    [pinned, wide, reduced, N],
   );
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -205,11 +207,11 @@ export function WorkGallery() {
     >
       <div className="work__pin" ref={pinRef}>
         <div className="work__head">
-          <h2 id="work-title" className="work__title" data-work-heading>
+          <Heading id="work-title" className="work__title" data-work-heading>
             <span>Real products.</span> <span>Intelligent systems.</span>
-          </h2>
+          </Heading>
           <p className="work__lede">
-            Three things I&rsquo;ve built and shipped, from my own agency site to a hackathon app.
+            {standalone ? "Five projects spanning automation, commerce, real estate and productivity." : "Three things I’ve built and shipped, from my own agency site to a hackathon app."}
             {pinned && <span className="work__hint"> Scroll to move through them.</span>}
           </p>
         </div>
@@ -218,7 +220,7 @@ export function WorkGallery() {
           <div className="work__floor" aria-hidden="true" />
           <ul className="work__track" ref={trackRef}>
             {projects.map((proj, i) => {
-              const pos = relPos(i, active);
+              const pos = relPos(i, active, N);
               const isActive = i === active;
               return (
                 <li
@@ -226,6 +228,7 @@ export function WorkGallery() {
                   className="screen-slot"
                   data-index={i}
                   data-pos={pos}
+                  inert={wide && Math.abs(pos) > 1}
                   data-active={isActive || undefined}
                   aria-roledescription="slide"
                   aria-label={`${i + 1} of ${N}: ${proj.title}`}
@@ -252,6 +255,8 @@ export function WorkGallery() {
                         {proj.image ? (
                           <Image
                             src={proj.image.src}
+                            loading={standalone && isActive ? "eager" : "lazy"}
+                            fetchPriority={standalone && isActive ? "high" : "auto"}
                             width={proj.image.width}
                             height={proj.image.height}
                             data-fit={proj.image.fit ?? "cover"}
@@ -292,15 +297,15 @@ export function WorkGallery() {
             </div>
           )}
           <div className="work__actions">
-            {wide && (
+            {(wide || standalone) && (
               <button type="button" className="btn btn--solid" onClick={(e) => open(active, e.currentTarget)}>
-                View case study
+                {wide ? "View case study" : "Details"}
               </button>
             )}
-            {wide &&
+            {(wide || standalone) &&
               (p.url ? (
                 <a className="btn btn--line" href={p.url} target="_blank" rel="noopener noreferrer">
-                  {p.urlLabel}
+                  {standalone ? "Live demo" : p.urlLabel}
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : null)}

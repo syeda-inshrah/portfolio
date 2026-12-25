@@ -1,18 +1,19 @@
 import { links } from "@/lib/content";
 import { CopyEmail, MagneticCta } from "./ContactActions";
 
-export function Contact() {
+export function Contact({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <div className="contact__inner">
-        <h2 id="contact-title" className="contact__title" data-lines>
+        <Heading id="contact-title" className="contact__title" data-lines>
           <span className="line-mask">
             <span className="line">Let&rsquo;s</span>
           </span>
           <span className="line-mask">
             <span className="line line--accent">build.</span>
           </span>
-        </h2>
+        </Heading>
 
         <div className="contact__side">
           <p className="contact__lede">
@@ -42,12 +43,14 @@ export function Contact() {
             </a>
           </li>
           <li>
-            {links.resume ? (
+            {standalone ? (
+              <a download href="/resume/Syeda_Inshrah_CV.pdf">Download CV (PDF)</a>
+            ) : links.resume ? (
               <a href={links.resume} target="_blank" rel="noopener noreferrer">
                 Resume (PDF)<span className="sr-only"> (opens in a new tab)</span>
               </a>
             ) : (
-              <a href="#experience">Resume: see experience</a>
+              <a href="/experience">Resume: see experience</a>
             )}
           </li>
         </ul>

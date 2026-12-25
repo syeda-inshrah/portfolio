@@ -1,0 +1,53 @@
+/* Animate inner layers only. Scroll and pointer transforms belong to GSAP. */
+.letter {
+  display: inline-block;
+}
+
+:global(html[data-opening]) .hero {
+  --beat: 1ms;
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+:global(html[data-opening]) .hero :global(.hero__kicker) {
+  animation: rise calc(480 * var(--beat)) var(--ease) backwards;
+}
+
+:global(html[data-opening]) .hero .letter {
+  animation: rise calc(560 * var(--beat)) var(--ease)
+    calc((80 + var(--index) * 35) * var(--beat)) backwards;
+}
+
+:global(html[data-opening]) .hero [data-intro="geometry"] {
+  animation: settle calc(920 * var(--beat)) var(--ease) calc(170 * var(--beat)) backwards;
+}
+
+/* The last letter lands at 850 beats. */
+:global(html[data-opening]) .hero [data-intro="portrait"] {
+  animation: unveil calc(740 * var(--beat)) var(--ease) calc(860 * var(--beat)) both;
+}
+
+:global(html[data-opening]) .hero [data-intro="text"] {
+  animation: settle calc(540 * var(--beat)) var(--ease) calc(700 * var(--beat)) backwards;
+}
+
+@keyframes rise {
+  from { transform: translateY(112%); }
+}
+
+@keyframes settle {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes unveil {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(18px) scale(1.035);
+    opacity: 0;
+  }
+  35% { opacity: 1; }
+  to { clip-path: inset(0); transform: none; }
+}
+
+@media (max-width: 767px) {
+  :global(html[data-opening]) .hero { --beat: 0.6ms; }
+}
